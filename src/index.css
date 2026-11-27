@@ -1,0 +1,1165 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Bagel Fat One', 'Arial Black', sans-serif;
+  --font-sans: 'Inter Tight', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Inter Tight', ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  /* Preserved Crewvo Color Palette */
+  --color-cream: #F3F1DC;
+  --color-black: #000000;
+  --color-blue: #2E45FF;
+  --color-ink-muted: #5E5B4C;
+  --color-hairline: #CFCBB0;
+  --color-white: #FFFFFF;
+
+  /* Alpha / tint tokens derived from brand inks */
+  --color-blue-tint: rgba(46, 69, 255, 0.14);
+  --color-blue-tint-soft: rgba(46, 69, 255, 0.10);
+  --color-blue-tint-strong: rgba(46, 69, 255, 0.22);
+  --color-blue-border-soft: rgba(46, 69, 255, 0.28);
+  --color-black-tint-xs: rgba(0, 0, 0, 0.04);
+  --color-black-tint-subtle: rgba(0, 0, 0, 0.06);
+  --color-black-tint-muted: rgba(0, 0, 0, 0.12);
+  --color-border-soft: rgba(0, 0, 0, 0.12);
+  --color-border-hover: rgba(0, 0, 0, 0.22);
+  --color-border-hairline: rgba(0, 0, 0, 0.09);
+  --color-black-overlay: rgba(0, 0, 0, 0.4);
+  --color-cream-muted: rgba(243, 241, 220, 0.78);
+  --color-cream-border: rgba(243, 241, 220, 0.22);
+
+  /* Functional error state tokens */
+  --color-error: #C53030;
+  --color-error-tint: rgba(197, 48, 48, 0.08);
+  --color-error-text: #9B2C2C;
+
+  /* Semantic Aliases */
+  --color-bg-page: var(--color-cream);
+  --color-bg-surface: var(--color-cream);
+  --color-bg-subtle: var(--color-black-tint-subtle);
+  --color-bg-inverse: var(--color-black);
+  --color-bg-accent: var(--color-blue);
+  --color-bg-accent-subtle: var(--color-blue-tint-soft);
+  --color-bg-disabled: var(--color-black-tint-subtle);
+
+  --color-text-primary: var(--color-black);
+  --color-text-secondary: var(--color-ink-muted);
+  --color-text-inverse: var(--color-cream);
+  --color-text-accent: var(--color-blue);
+  --color-text-disabled: var(--color-ink-muted);
+
+  --color-border-strong: var(--color-border-soft);
+  --color-border-accent: var(--color-blue);
+  --color-border-disabled: rgba(0, 0, 0, 0.08);
+
+  --font-display: 'Bagel Fat One', 'Arial Black', sans-serif;
+  --font-sans: 'Inter Tight', system-ui, -apple-system, sans-serif;
+
+  /* Radii (zero sharp 0px corners) */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* Soft layered shadows */
+  --shadow-none: none;
+  --shadow-xs: 0 1px 1px rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.12);
+  --shadow-nav-up: 0 -4px 16px rgba(0, 0, 0, 0.06);
+
+  --transition-fast: 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-black);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Crewvo UI Kit — Display (Logo & Big Page Titles Only) & Brand Marks
+   ========================================================================== */
+.cv-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+.cv-wordmark {
+  display: inline-flex;
+  align-items: center;
+  background: var(--color-black);
+  color: var(--color-cream);
+  font-size: 17px;
+  padding: 0.2em 0.34em 0.26em 0.32em;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+.cv-wordmark--reversed {
+  background: var(--color-cream);
+  color: var(--color-black);
+  border: 1px solid var(--color-border-soft);
+  box-shadow: var(--shadow-sm);
+}
+
+.cv-wordmark__text {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1em;
+  line-height: 0.82;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.cv-stacked-logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: var(--color-black);
+  color: var(--color-cream);
+  font-size: 32px;
+  padding: 0.2em 0.3em 0.26em 0.28em;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.cv-stacked-logo--reversed {
+  background: var(--color-cream);
+  color: var(--color-black);
+  border: 1px solid var(--color-border-soft);
+}
+
+/* ==========================================================================
+   Crewvo UI Kit — Buttons (min-height 48px, radius-md, smooth transitions)
+   ========================================================================== */
+.cv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-md);
+  background: var(--color-cream);
+  color: var(--color-black);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: var(--shadow-sm);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    opacity var(--transition-fast);
+}
+
+.cv-btn--sm {
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+
+.cv-btn--lg {
+  min-height: 52px;
+  padding: 0 24px;
+  font-size: 16px;
+}
+
+.cv-btn--block {
+  width: 100%;
+}
+
+.cv-btn--primary {
+  background: var(--color-blue);
+  color: var(--color-cream);
+  border-color: transparent;
+  box-shadow: var(--shadow-sm);
+}
+
+.cv-btn--primary:hover:not(:disabled) {
+  background: #2338E6;
+  color: var(--color-cream);
+  box-shadow: var(--shadow-md);
+}
+
+.cv-btn--primary:active:not(:disabled) {
+  background: #1E31CC;
+  color: var(--color-cream);
+  box-shadow: var(--shadow-xs);
+  transform: translateY(1px);
+}
+
+.cv-btn--secondary {
+  background: var(--color-cream);
+  color: var(--color-black);
+  border-color: var(--color-border-soft);
+  box-shadow: var(--shadow-sm);
+}
+
+.cv-btn--secondary:hover:not(:disabled) {
+  background: var(--color-black-tint-xs);
+  border-color: var(--color-border-hover);
+  box-shadow: var(--shadow-md);
+}
+
+.cv-btn--secondary:active:not(:disabled) {
+  background: var(--color-black-tint-subtle);
+  box-shadow: var(--shadow-xs);
+  transform: translateY(1px);
+}
+
+.cv-btn--inverse {
+  background: var(--color-black);
+  color: var(--color-cream);
+  border-color: transparent;
+  box-shadow: var(--shadow-sm);
+}
+
+.cv-btn--inverse:hover:not(:disabled) {
+  background: var(--color-blue);
+  box-shadow: var(--shadow-md);
+}
+
+.cv-btn--inverse:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: var(--shadow-xs);
+}
+
+.cv-btn--error {
+  background: var(--color-error-tint);
+  color: var(--color-error-text);
+  border: 1.5px solid var(--color-error);
+  box-shadow: var(--shadow-none);
+}
+
+.cv-btn--error:hover:not(:disabled) {
+  background: rgba(197, 48, 48, 0.14);
+}
+
+.cv-btn:disabled {
+  opacity: 0.5;
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+
+.cv-icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-md);
+  background: var(--color-cream);
+  color: var(--color-black);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.cv-icon-btn:hover:not(:disabled) {
+  background: var(--color-black-tint-xs);
+  border-color: var(--color-border-hover);
+  box-shadow: var(--shadow-md);
+}
+
+.cv-icon-btn:active:not(:disabled) {
+  background: var(--color-blue-tint-soft);
+  color: var(--color-blue);
+  border-color: var(--color-blue-border-soft);
+  box-shadow: var(--shadow-xs);
+  transform: translateY(1px);
+}
+
+.cv-icon-btn:disabled {
+  opacity: 0.5;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.cv-profile-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--color-black);
+  color: var(--color-cream);
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.cv-profile-btn:hover:not(:disabled) {
+  background: var(--color-blue);
+  box-shadow: var(--shadow-md);
+}
+
+.cv-profile-btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: var(--shadow-xs);
+}
+
+.cv-bell-dot {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--color-blue);
+  border: 1.5px solid var(--color-cream);
+}
+
+/* ==========================================================================
+   Crewvo UI Kit — Inputs, Select, Upload, Controls
+   ========================================================================== */
+.cv-field__label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--color-black);
+  margin-bottom: 8px;
+}
+
+.cv-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 16px;
+  background: var(--color-cream);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-md);
+  color: var(--color-black);
+  box-shadow: var(--shadow-xs);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    outline-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.cv-input-wrap:hover:not(.is-disabled):not(.is-error) {
+  border-color: var(--color-border-hover);
+}
+
+.cv-input-wrap:focus-within {
+  border-color: var(--color-blue);
+  outline: 2px solid var(--color-blue);
+  outline-offset: 0px;
+  box-shadow: var(--shadow-sm);
+}
+
+.cv-input-wrap.is-error {
+  border: 1.5px solid var(--color-error);
+  background: var(--color-error-tint);
+  box-shadow: none;
+}
+
+.cv-input-wrap.is-error:focus-within {
+  outline: 2px solid var(--color-error);
+  outline-offset: 0px;
+}
+
+.cv-input-wrap.is-disabled {
+  opacity: 0.5;
+  background: var(--color-bg-disabled);
+  border-color: var(--color-border-disabled);
+  color: var(--color-ink-muted);
+  box-shadow: none;
+}
+
+.cv-input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.45;
+  outline: none;
+}
+
+.cv-input:focus-visible {
+  outline: none;
+}
+
+.cv-input::placeholder {
+  color: var(--color-ink-muted);
+  font-weight: 400;
+}
+
+.cv-textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 16px;
+  background: var(--color-cream);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-md);
+  color: var(--color-black);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+  outline: none;
+  box-shadow: var(--shadow-xs);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.cv-textarea::placeholder {
+  color: var(--color-ink-muted);
+  font-weight: 400;
+}
+
+.cv-textarea:hover:not(:disabled) {
+  border-color: var(--color-border-hover);
+}
+
+.cv-textarea:focus {
+  border-color: var(--color-blue);
+  outline: 2px solid var(--color-blue);
+  outline-offset: 0px;
+  box-shadow: var(--shadow-sm);
+}
+
+.cv-select {
+  appearance: none;
+  width: 100%;
+  border: 0;
+  padding: 0 24px 0 0;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.45;
+  cursor: pointer;
+  outline: none;
+}
+
+.cv-select:focus-visible {
+  outline: none;
+}
+
+.cv-select-wrap__chevron {
+  position: absolute;
+  right: 14px;
+  pointer-events: none;
+  display: inline-flex;
+  color: var(--color-ink-muted);
+}
+
+.cv-input__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-right: -8px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.cv-input__action:hover {
+  background: var(--color-black-tint-subtle);
+  color: var(--color-black);
+}
+
+.cv-upload-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px 16px;
+  background: var(--color-blue-tint-soft);
+  border: 1.5px dashed var(--color-blue-border-soft);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  color: var(--color-black);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.cv-upload-box:hover {
+  background: var(--color-blue-tint);
+  border-color: var(--color-blue);
+}
+
+/* Custom Crewvo Checkbox & Radio */
+.cv-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--color-black);
+}
+
+.cv-choice__input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.cv-choice__input:focus-visible + .cv-checkbox__box,
+.cv-choice__input:focus-visible + .cv-radio__circle {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+.cv-checkbox__box {
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--color-border-hover);
+  border-radius: var(--radius-sm);
+  background: var(--color-cream);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-cream);
+  flex-shrink: 0;
+  box-shadow: var(--shadow-xs);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.cv-choice__input:checked + .cv-checkbox__box {
+  background: var(--color-blue);
+  border-color: var(--color-blue);
+}
+
+.cv-radio__circle {
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--color-border-hover);
+  border-radius: 9999px;
+  background: var(--color-cream);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-xs);
+}
+
+.cv-radio__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+.cv-choice__input:checked + .cv-radio__circle {
+  border-color: var(--color-blue);
+  border-width: 2px;
+}
+
+.cv-choice__input:checked + .cv-radio__circle .cv-radio__dot {
+  background: var(--color-blue);
+}
+
+/* Stepper */
+.cv-stepper {
+  display: inline-flex;
+  align-items: stretch;
+  height: 48px;
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-md);
+  background: var(--color-cream);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.cv-stepper__btn {
+  width: 48px;
+  border: 0;
+  background: transparent;
+  color: var(--color-black);
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.cv-stepper__btn:hover:not(:disabled) {
+  background: var(--color-black-tint-subtle);
+}
+
+.cv-stepper__btn:active:not(:disabled) {
+  background: var(--color-blue);
+  color: var(--color-cream);
+}
+
+.cv-stepper__value {
+  min-width: 56px;
+  padding: 0 14px;
+  border-left: 1px solid var(--color-border-hairline);
+  border-right: 1px solid var(--color-border-hairline);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Present / Absent / Late Segmented Control (Rounded container + inner rounded highlight) */
+.cv-segmented {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-md);
+  background: var(--color-black-tint-xs);
+}
+
+.cv-segmented--compact {
+  min-height: 44px;
+}
+
+.cv-segmented__item {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-ink-muted);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.cv-segmented--compact .cv-segmented__item {
+  min-height: 36px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+.cv-segmented__item:hover:not(.is-active) {
+  color: var(--color-black);
+  background: var(--color-black-tint-xs);
+}
+
+.cv-segmented__item.is-active {
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+.cv-segmented__item[data-segment="present"].is-active {
+  background: var(--color-blue);
+  color: var(--color-cream);
+}
+
+.cv-segmented__item[data-segment="late"].is-active {
+  background: var(--color-cream);
+  color: var(--color-blue);
+}
+
+.cv-segmented__item[data-segment="absent"].is-active {
+  background: var(--color-black);
+  color: var(--color-cream);
+}
+
+/* ==========================================================================
+   Crewvo UI Kit — Tabs, Filter Chips & 8 Pill Status Chips
+   ========================================================================== */
+.cv-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--color-black-tint-xs);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-pill);
+  overflow-x: auto;
+}
+
+.cv-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-ink-muted);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.cv-tab:hover:not(.is-active) {
+  color: var(--color-black);
+  background: var(--color-black-tint-xs);
+}
+
+.cv-tab.is-active {
+  background: var(--color-cream);
+  color: var(--color-blue);
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+.cv-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-pill);
+  background: var(--color-cream);
+  color: var(--color-black);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.cv-chip:hover:not(.is-active) {
+  background: var(--color-black-tint-subtle);
+  border-color: var(--color-border-hover);
+}
+
+.cv-chip.is-active {
+  background: var(--color-blue);
+  color: var(--color-cream);
+  border-color: transparent;
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Status Chips (Pill shape, light tinted bg with darker text, small dot, no heavy black fill) */
+.cv-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cv-status__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.cv-status--confirmed {
+  background: rgba(0, 0, 0, 0.08);
+  color: var(--color-black);
+  border-color: rgba(0, 0, 0, 0.10);
+}
+
+.cv-status--temp {
+  background: rgba(94, 91, 76, 0.10);
+  color: var(--color-black);
+  border-style: dashed;
+  border-color: rgba(0, 0, 0, 0.24);
+}
+
+.cv-status--on-site {
+  background: rgba(46, 69, 255, 0.13);
+  color: var(--color-blue);
+  border-color: rgba(46, 69, 255, 0.20);
+}
+
+.cv-status--no-team {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--color-ink-muted);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+.cv-status--pending {
+  background: rgba(46, 69, 255, 0.10);
+  color: var(--color-blue);
+  border-color: rgba(46, 69, 255, 0.18);
+}
+
+.cv-status--approved {
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--color-black);
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+.cv-status--approved .cv-status__dot {
+  background: var(--color-blue);
+}
+
+.cv-status--rejected {
+  background: var(--color-error-tint);
+  color: var(--color-error-text);
+  border-color: rgba(197, 48, 48, 0.24);
+}
+
+.cv-status--paid {
+  background: rgba(46, 69, 255, 0.11);
+  color: var(--color-black);
+  border-color: rgba(46, 69, 255, 0.20);
+}
+
+.cv-status--paid .cv-status__dot {
+  background: var(--color-blue);
+}
+
+/* ==========================================================================
+   Crewvo UI Kit — Cards, Lists, Earnings, Bottom Nav & Feedback
+   ========================================================================== */
+.cv-card {
+  background: var(--color-cream);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-lg);
+  color: var(--color-black);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.cv-card--interactive {
+  cursor: pointer;
+}
+
+.cv-card--interactive:hover {
+  border-color: var(--color-border-hover);
+  box-shadow: var(--shadow-md);
+}
+
+.cv-card--interactive:active {
+  transform: translateY(1px);
+  box-shadow: var(--shadow-xs);
+}
+
+.cv-card--live {
+  background: var(--color-blue);
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  color: var(--color-cream);
+  box-shadow: var(--shadow-md);
+}
+
+.cv-card--live .cv-status {
+  background: rgba(243, 241, 220, 0.18);
+  color: var(--color-cream);
+  border-color: rgba(243, 241, 220, 0.26);
+}
+
+.cv-earnings-card {
+  background: var(--color-black);
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  color: var(--color-cream);
+  box-shadow: var(--shadow-md);
+}
+
+.cv-earnings-card .cv-status {
+  background: rgba(243, 241, 220, 0.16);
+  color: var(--color-cream);
+  border-color: rgba(243, 241, 220, 0.24);
+}
+
+.cv-avatar {
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-md);
+  background: var(--color-black);
+  color: var(--color-cream);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.cv-error-msg {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--color-error-tint);
+  border: 1.5px solid var(--color-error);
+  border-radius: var(--radius-md);
+  color: var(--color-error-text);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.cv-toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--color-black);
+  color: var(--color-cream);
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.cv-toast--accent {
+  background: var(--color-blue);
+  color: var(--color-cream);
+}
+
+.cv-toast--error {
+  background: var(--color-cream);
+  color: var(--color-error-text);
+  border: 1.5px solid var(--color-error);
+}
+
+.cv-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  padding: 32px 24px;
+  background: var(--color-cream);
+  border: 1px dashed var(--color-border-hover);
+  border-radius: var(--radius-lg);
+}
+
+.cv-empty-state__icon {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--color-blue-border-soft);
+  border-radius: var(--radius-md);
+  background: var(--color-blue-tint-soft);
+  color: var(--color-blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes cv-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cv-spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--color-border-hairline);
+  border-top-color: var(--color-blue);
+  border-radius: 9999px;
+  animation: cv-spin 0.75s linear infinite;
+  flex-shrink: 0;
+}
+
+.cv-spinner--inverse {
+  border-color: var(--color-cream-border);
+  border-top-color: var(--color-cream);
+}
+
+@keyframes cv-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.cv-skeleton {
+  display: block;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.06) 25%,
+    rgba(0, 0, 0, 0.11) 50%,
+    rgba(0, 0, 0, 0.06) 75%
+  );
+  background-size: 200% 100%;
+  animation: cv-shimmer 1.6s ease-in-out infinite;
+}
+
+/* Mobile Bottom Nav */
+.cv-bottom-nav {
+  background: var(--color-cream);
+  border-top: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  box-shadow: var(--shadow-nav-up);
+}
+
+.cv-bottom-nav__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 8px 4px 6px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-ink-muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.cv-bottom-nav__item:hover:not(.is-active) {
+  color: var(--color-black);
+  background: var(--color-black-tint-xs);
+}
+
+.cv-bottom-nav__item.is-active {
+  color: var(--color-blue);
+  font-weight: 600;
+}
+
+.cv-bottom-nav__item.is-active::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--color-blue);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: var(--radius-pill);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
